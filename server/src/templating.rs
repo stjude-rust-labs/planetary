@@ -494,6 +494,7 @@ mod tests {
         );
     }
 
+    #[test]
     fn it_json_encodes_strings() {
         let dir = tempdir().unwrap();
         let template_path = dir.path().join(TEMPLATE_NAME);
