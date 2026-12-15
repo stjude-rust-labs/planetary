@@ -53,6 +53,14 @@ data:
     kind: Pod
     metadata:
       name: {{ `{{ id }}` }}
+      {{- with .Values.transporter.podLabels }}
+      labels:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.transporter.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
     spec:
       {{ with .Values.orchestrator.preemptible -}}
       # Node selector and toleration to use for preemptible tasks

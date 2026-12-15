@@ -69,6 +69,10 @@ api:
   image:
     name: ghcr.io/stjude-rust-labs/planetary-api
     tag: null
+  # Additional labels to add to the API pods.
+  podLabels: {}
+  # Additional annotations to add to the API pods.
+  podAnnotations: {}
   service:
     type: ClusterIP
     port: 8080
@@ -86,6 +90,10 @@ orchestrator:
   image:
     name: ghcr.io/stjude-rust-labs/planetary-orchestrator
     tag: null
+  # Additional labels to add to the orchestrator pods.
+  podLabels: {}
+  # Additional annotations to add to the orchestrator pods.
+  podAnnotations: {}
   account:
     create: true
     name: orchestrator-service-account
@@ -122,6 +130,10 @@ monitor:
   image:
     name: ghcr.io/stjude-rust-labs/planetary-monitor
     tag: null
+  # Additional labels to add to the monitor pod.
+  podLabels: {}
+  # Additional annotations to add to the monitor pod.
+  podAnnotations: {}
   account:
     create: true
     name: monitor-service-account
@@ -149,6 +161,10 @@ transporter:
   image:
     name: ghcr.io/stjude-rust-labs/planetary-transporter
     tag: null
+  # Additional labels to add to task pods, which run the transporter.
+  podLabels: {}
+  # Additional annotations to add to task pods, which run the transporter.
+  podAnnotations: {}
   cpu: 1
   memory: 256Mi
   log: info
@@ -185,6 +201,10 @@ migration:
   image:
     name: ghcr.io/stjude-rust-labs/planetary-migration
     tag: null
+  # Additional labels to add to the migration job pod.
+  podLabels: {}
+  # Additional annotations to add to the migration job pod.
+  podAnnotations: {}
 
 # The Network Policies are disabled by default. If enabled, the defaults lock
 # down all communication except to `kube-dns`, the orchestrator, and the
